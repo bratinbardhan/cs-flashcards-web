@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS Flashcards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <h1>CS Flashcards</h1>
+      <select id="topicSelect">
+        <option value="all">All Topics</option>
+        <option value="os">Operating Systems</option>
+        <option value="dbms">DBMS</option>
+        <option value="cn">Networks</option>
+        <option value="dsa">DSA</option>
+      </select>
+    </header>
+    <div class="progress"><div id="progressFill"></div></div>
+    <section id="card" class="card" tabindex="0">
+      <div class="badge" id="cardTopic"></div>
+      <h2 id="cardFront"></h2>
+      <p id="cardBack" class="hidden"></p>
+      <small class="hint">Click card or press Space to flip</small>
+    </section>
+    <div class="actions">
+      <button id="prevBtn">Prev</button>
+      <button id="flipBtn" class="primary">Flip</button>
+      <button id="knowBtn">Mark Known</button>
+      <button id="nextBtn">Next</button>
+      <button id="shuffleBtn">Shuffle</button>
+    </div>
+    <p class="status" id="statusLine"></p>
+  </main>
+  <script src="decks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
