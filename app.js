@@ -32,6 +32,15 @@ function flip() {
   render();
 }
 
+function move(delta) {
+  if (!deck.length) return;
+  idx = (idx + delta + deck.length) % deck.length;
+  flipped = false;
+  render();
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => move(-1));
+document.getElementById("nextBtn").addEventListener("click", () => move(1));
 cardEl.addEventListener("click", flip);
 document.getElementById("flipBtn").addEventListener("click", flip);
 render();
