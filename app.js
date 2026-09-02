@@ -1,0 +1,37 @@
+const cardEl = document.getElementById("card");
+const topicBadge = document.getElementById("cardTopic");
+const frontEl = document.getElementById("cardFront");
+const backEl = document.getElementById("cardBack");
+const statusLine = document.getElementById("statusLine");
+const progressFill = document.getElementById("progressFill");
+const topicSelect = document.getElementById("topicSelect");
+
+let deck = [...BASE_CARDS];
+let idx = 0;
+let flipped = false;
+
+function render() {
+  if (!deck.length) {
+    frontEl.textContent = "No cards in this filter.";
+    backEl.classList.add("hidden");
+    statusLine.textContent = "";
+    progressFill.style.width = "0%";
+    return;
+  }
+  const c = deck[idx];
+  topicBadge.textContent = c.topic;
+  frontEl.textContent = c.q;
+  backEl.textContent = c.a;
+  backEl.classList.toggle("hidden", !flipped);
+  statusLine.textContent = `Card ${idx + 1} of ${deck.length}`;
+  progressFill.style.width = `${((idx + 1) / deck.length) * 100}%`;
+}
+
+function flip() {
+  flipped = !flipped;
+  render();
+}
+
+cardEl.addEventListener("click", flip);
+document.getElementById("flipBtn").addEventListener("click", flip);
+render();
