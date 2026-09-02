@@ -29,7 +29,16 @@ function render() {
 
 function flip() {
   flipped = !flipped;
+  function loadDeck() {
+  const topic = topicSelect.value;
+  deck = topic === "all" ? [...BASE_CARDS] : BASE_CARDS.filter(c => c.topic === topic);
+  idx = 0;
+  flipped = false;
   render();
+}
+
+topicSelect.addEventListener("change", loadDeck);
+loadDeck();
 }
 
 function move(delta) {
