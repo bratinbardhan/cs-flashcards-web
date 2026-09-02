@@ -5,4 +5,8 @@ const BASE_CARDS = [
   { id: "db-1", topic: "dbms", q: "What does 3NF eliminate?", a: "Transitive dependencies of non-prime attributes on candidate keys." },
   { id: "db-2", topic: "dbms", q: "Clustered vs non-clustered index?", a: "Clustered index determines physical row order (one per table); non-clustered stores pointers to rows." },
   { id: "db-3", topic: "dbms", q: "What is a phantom read?", a: "Re-running a range query in the same transaction sees newly inserted or deleted rows from another committed transaction." }
+,
+  { id: "cn-1", topic: "cn", q: "Why does TCP use a 3-way handshake?", a: "To synchronize initial sequence numbers and confirm both sides can send and receive." },
+  { id: "cn-2", topic: "cn", q: "UDP vs TCP main tradeoff?", a: "UDP is connectionless and lower-latency without delivery guarantees; TCP ensures ordered, reliable delivery." },
+  { id: "cn-3", topic: "cn", q: "What does DNS resolve?", a: "Maps human-readable domain names to IP addresses (and related records like MX, CNAME)." }
 ];
