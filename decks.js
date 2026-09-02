@@ -9,4 +9,8 @@ const BASE_CARDS = [
   { id: "cn-1", topic: "cn", q: "Why does TCP use a 3-way handshake?", a: "To synchronize initial sequence numbers and confirm both sides can send and receive." },
   { id: "cn-2", topic: "cn", q: "UDP vs TCP main tradeoff?", a: "UDP is connectionless and lower-latency without delivery guarantees; TCP ensures ordered, reliable delivery." },
   { id: "cn-3", topic: "cn", q: "What does DNS resolve?", a: "Maps human-readable domain names to IP addresses (and related records like MX, CNAME)." }
+,
+  { id: "ds-1", topic: "dsa", q: "Average vs worst-case lookup in a hash table?", a: "O(1) average with good hashing; O(n) worst case when all keys collide." },
+  { id: "ds-2", topic: "dsa", q: "When does Dijkstra fail?", a: "When the graph contains negative edge weights." },
+  { id: "ds-3", topic: "dsa", q: "Height of a balanced BST with n nodes?", a: "O(log n), keeping search/insert/delete logarithmic." }
 ];
