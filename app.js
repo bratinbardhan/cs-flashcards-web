@@ -39,7 +39,8 @@ function flip() {
   flipped = !flipped;
   function loadDeck() {
   const topic = topicSelect.value;
-  deck = topic === "all" ? [...BASE_CARDS] : BASE_CARDS.filter(c => c.topic === topic);
+  const reviewOnly = document.getElementById("reviewOnly").checked;
+  deck = BASE_CARDS.filter(c => (topic === "all" || c.topic === topic) && (!reviewOnly || !knownIds.has(c.id)));
   idx = 0;
   flipped = false;
   render();
@@ -55,6 +56,7 @@ document.getElementById("shuffleBtn").addEventListener("click", () => {
   render();
 });
 
+document.getElementById("reviewOnly").addEventListener("change", loadDeck);
 topicSelect.addEventListener("change", loadDeck);
 document.addEventListener("keydown", (e) => {
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
