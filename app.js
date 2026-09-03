@@ -77,4 +77,12 @@ document.getElementById("prevBtn").addEventListener("click", () => move(-1));
 document.getElementById("nextBtn").addEventListener("click", () => move(1));
 cardEl.addEventListener("click", flip);
 document.getElementById("flipBtn").addEventListener("click", flip);
+document.getElementById("knowBtn").addEventListener("click", () => {
+  if (!deck.length) return;
+  const id = deck[idx].id;
+  if (knownIds.has(id)) knownIds.delete(id);
+  else knownIds.add(id);
+  localStorage.setItem("cs_known_cards", JSON.stringify([...knownIds]));
+  render();
+});
 render();
