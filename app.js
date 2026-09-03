@@ -48,6 +48,13 @@ document.getElementById("shuffleBtn").addEventListener("click", () => {
 });
 
 topicSelect.addEventListener("change", loadDeck);
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); flip(); }
+  else if (e.key === "ArrowRight") move(1);
+  else if (e.key === "ArrowLeft") move(-1);
+});
+
 loadDeck();
 }
 
