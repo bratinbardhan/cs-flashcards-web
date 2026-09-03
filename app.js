@@ -6,6 +6,12 @@ const statusLine = document.getElementById("statusLine");
 const progressFill = document.getElementById("progressFill");
 const topicSelect = document.getElementById("topicSelect");
 
+let knownIds = new Set();
+try {
+  knownIds = new Set(JSON.parse(localStorage.getItem("cs_known_cards") || "[]"));
+} catch {
+  knownIds = new Set();
+}
 let deck = [...BASE_CARDS];
 let idx = 0;
 let flipped = false;
@@ -23,7 +29,9 @@ function render() {
   frontEl.textContent = c.q;
   backEl.textContent = c.a;
   backEl.classList.toggle("hidden", !flipped);
-  statusLine.textContent = `Card ${idx + 1} of ${deck.length}`;
+  const isKnown = knownIds.has(c.id);
+  document.getElementById("knowBtn").textContent = isKnown ? "Known (Undo)" : "Mark Known";
+  statusLine.textContent = `Card ${idx + 1} of ${deck.length} | Known: ${knownIds.size}`;
   progressFill.style.width = `${((idx + 1) / deck.length) * 100}%`;
 }
 
