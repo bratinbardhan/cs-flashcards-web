@@ -72,6 +72,18 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") move(-1);
 });
 
+document.getElementById("customForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = document.getElementById("newQ").value.trim();
+  const a = document.getElementById("newA").value.trim();
+  const topic = document.getElementById("newTopic").value;
+  if (!q || !a) return;
+  customCards.push({ id: "u-" + Date.now(), topic, q, a });
+  localStorage.setItem("cs_custom_cards", JSON.stringify(customCards));
+  e.target.reset();
+  loadDeck();
+});
+
 loadDeck();
 }
 
