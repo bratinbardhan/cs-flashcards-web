@@ -59,3 +59,16 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
 .card:hover { border-color: #cfc6b6; }
 button:hover { border-color: #c5bcab; }
+
+.custom-box {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.custom-box h3 { margin: 0 0 10px; font-size: 1rem; }
+#customForm { display: grid; gap: 8px; }
+#customForm input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
