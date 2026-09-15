@@ -12,7 +12,13 @@ try {
 } catch {
   knownIds = new Set();
 }
-let deck = [...BASE_CARDS];
+let customCards = [];
+try {
+  customCards = JSON.parse(localStorage.getItem("cs_custom_cards") || "[]");
+} catch {
+  customCards = [];
+}
+let deck = [...BASE_CARDS, ...customCards];
 let idx = 0;
 let flipped = false;
 
@@ -40,7 +46,8 @@ function flip() {
   function loadDeck() {
   const topic = topicSelect.value;
   const reviewOnly = document.getElementById("reviewOnly").checked;
-  deck = BASE_CARDS.filter(c => (topic === "all" || c.topic === topic) && (!reviewOnly || !knownIds.has(c.id)));
+  const pool = [...BASE_CARDS, ...customCards];
+  deck = pool.filter(c => (topic === "all" || c.topic === topic) && (!reviewOnly || !knownIds.has(c.id)));
   idx = 0;
   flipped = false;
   render();
