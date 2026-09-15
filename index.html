@@ -34,6 +34,20 @@
     </div>
     <label class="toggle"><input type="checkbox" id="reviewOnly" /> Hide cards marked known</label>
     <p class="status" id="statusLine"></p>
+    <section class="custom-box">
+      <h3>Add Custom Card</h3>
+      <form id="customForm">
+        <select id="newTopic">
+          <option value="os">OS</option>
+          <option value="dbms">DBMS</option>
+          <option value="cn">CN</option>
+          <option value="dsa">DSA</option>
+        </select>
+        <input id="newQ" type="text" placeholder="Question" required />
+        <input id="newA" type="text" placeholder="Short answer" required />
+        <button type="submit" class="primary">Add Card</button>
+      </form>
+    </section>
   </main>
   <script src="decks.js"></script>
   <script src="app.js"></script>
