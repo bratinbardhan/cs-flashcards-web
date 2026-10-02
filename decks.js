@@ -16,4 +16,7 @@ const BASE_CARDS = [
 ,
   { id: "os-4", topic: "os", q: "What is Belady's anomaly?", a: "Increasing page frames can increase page faults under FIFO page replacement." },
   { id: "os-5", topic: "os", q: "Convoy effect happens in which scheduling algorithm?", a: "FCFS (First-Come, First-Served) when a long CPU-bound process blocks short ones." }
+,
+  { id: "db-4", topic: "dbms", q: "Why do databases prefer B+ trees over B trees?", a: "All data pointers sit in linked leaf nodes, making range scans sequential and internal nodes higher fan-out." },
+  { id: "db-5", topic: "dbms", q: "What is a dirty read?", a: "Reading uncommitted data written by another transaction that may later roll back." }
 ];
