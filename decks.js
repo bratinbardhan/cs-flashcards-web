@@ -13,4 +13,7 @@ const BASE_CARDS = [
   { id: "ds-1", topic: "dsa", q: "Average vs worst-case lookup in a hash table?", a: "O(1) average with good hashing; O(n) worst case when all keys collide." },
   { id: "ds-2", topic: "dsa", q: "When does Dijkstra fail?", a: "When the graph contains negative edge weights." },
   { id: "ds-3", topic: "dsa", q: "Height of a balanced BST with n nodes?", a: "O(log n), keeping search/insert/delete logarithmic." }
+,
+  { id: "os-4", topic: "os", q: "What is Belady's anomaly?", a: "Increasing page frames can increase page faults under FIFO page replacement." },
+  { id: "os-5", topic: "os", q: "Convoy effect happens in which scheduling algorithm?", a: "FCFS (First-Come, First-Served) when a long CPU-bound process blocks short ones." }
 ];
