@@ -81,7 +81,13 @@ document.getElementById("customForm").addEventListener("submit", (e) => {
   customCards.push({ id: "u-" + Date.now(), topic, q, a });
   localStorage.setItem("cs_custom_cards", JSON.stringify(customCards));
   e.target.reset();
+  document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  knownIds.clear();
+  localStorage.removeItem("cs_known_cards");
   loadDeck();
+});
+
+loadDeck();
 });
 
 loadDeck();
