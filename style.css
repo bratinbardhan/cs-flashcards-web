@@ -72,3 +72,8 @@ button:hover { border-color: #c5bcab; }
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+#cardBack { line-height: 1.55; color: #2f2d28; }
+@media (max-width: 540px) {
+  .card { padding: 20px; min-height: 190px; }
+}
