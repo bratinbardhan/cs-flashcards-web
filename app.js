@@ -70,6 +70,7 @@ document.addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); flip(); }
   else if (e.key === "ArrowRight") move(1);
   else if (e.key === "ArrowLeft") move(-1);
+  else if (e.key.toLowerCase() === "k") document.getElementById("knowBtn").click();
 });
 
 document.getElementById("customForm").addEventListener("submit", (e) => {
